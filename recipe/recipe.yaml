@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.0.0"
+
+package:
+  name: mssql-django
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/m/mssql-django/mssql_django-${{ version }}.tar.gz
+  sha256: c4eef774120d16ae291533e9100bb5be6cc35aef1713d7e79a7fe50b328bce64
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - django <6.2,>=3.2
+    - pyodbc >=3.0
+    - pytz
+    - mssql-python
+    - python-tzdata
+
+tests:
+  - python:
+      imports:
+        - mssql
+      pip_check: true
+      python_version: ${{ python_min }}.*
+
+about:
+  homepage: https://github.com/microsoft/mssql-django
+  license: BSD-3-Clause
+  license_file: LICENSE.txt
+  summary: Django backend for Microsoft SQL Server
+  description: |
+    Django backend for Microsoft SQL Server
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - cshaley
